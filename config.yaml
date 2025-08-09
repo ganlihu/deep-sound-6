@@ -1,0 +1,27 @@
+# config.yaml －－唯一事实来源
+audio:
+  sr: 6000            # 目标采样率
+
+windowing:
+  window_sec: 0.30    # 窗口长度 (s)
+  hop_ratio: 0.50     # 50 % overlap → hop = 0.15 s
+
+labeling:
+  overlap_thresh: 0.40   # 窗口与事件重叠 ≥40 % 记为命中
+
+classes:                 # 固定顺序，不可改名
+  - bite
+  - chew
+  - chew-bite
+  - other
+
+erosion:                 # 起始/结束收缩比例（论文 Table 2）
+  bite:      [0.40, 0.40]
+  chew:      [0.50, 0.50]
+  chew-bite: [0.15, 0.40]
+
+evaluation:
+  collar_sec: 0.30       # 事件匹配容差（论文值）
+
+cache_dir: data/interim/cache
+random_seed: 1337
